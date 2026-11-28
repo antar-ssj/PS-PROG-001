@@ -8,9 +8,12 @@ if is_active:
     state = 'Initializing'
 else:
     state = 'non Initializing'
-print("=" * 35 + "\n")
-print(f'      {project_name}\n')
-print("=" * 35 + "\n")
-print()
-print(f'game_type: {game_type} \nversion: {version} \ndeveloper: {developer} \nPlanned Systems: {planned_systems} \nWorld Status: {state} \n')
-print("=" * 35)
+print(f"""{"=" * 35} \n
+      {project_name}\n
+{"=" * 35}  \n
+game_type: {game_type} \n
+version: {version} \n
+developer: {developer} \n
+Planned Systems: {planned_systems} \n
+World Status: {state} \n
+{"=" * 35}""")
