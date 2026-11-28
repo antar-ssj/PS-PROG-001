@@ -7,4 +7,4 @@ def show_project_info(project_name, version, developer):
 {developer}"""
     )
 show_project_info("Philosopher's Stone", '0.1', 'Antar')
-show_project_inf("Operation Phoenix", "0.2", "Antar")
+show_project_info("Operation Phoenix", "0.2", "Antar")
