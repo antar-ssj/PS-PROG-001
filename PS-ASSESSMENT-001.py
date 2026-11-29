@@ -7,7 +7,7 @@ def purchase_item(player_gold, a):
     price = 5
     if a <= amount:
         x = a * price
-        amount = x - amount
+        amount -= a 
         if x <= player_gold:
             g = player_gold - x
     
@@ -15,7 +15,7 @@ def purchase_item(player_gold, a):
             return("you need more gold to buy tools!! ")
     else:
         return("there is only 10 tools on the inventory!! ")
-    return g
+    return g,  amount
 while i == tool:
     result = purchase_item(player_gold, a)
     print(result)
