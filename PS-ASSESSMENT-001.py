@@ -1,6 +1,6 @@
 i = input("what iteam you want to buy <wopean>: ")
-player_gold = input("enter your how much gold you want to spante: ")
-a = input("enter how many iteams u want to buy: ")
+player_gold = int(input("enter your how much gold you want to spante: "))
+a = int(input("enter how many iteams u want to buy: "))
 tool = "wopean"
 while i == tool:
     def purchase_item(player_gold, a):
