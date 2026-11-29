@@ -8,14 +8,12 @@ while i == tool:
         price = 5
         if a <= amount:
             x = a * price
-            return x
+            amount = x - amount
+            if x <= player_gold:
+                g = player_gold - x
+                player_gold = player_gold - g
+            else:
+                return("we need more gold to buy tools!! ")
         else:
-            print("there is only 10 tools on the inventory!! ")
-        amount = x - amount
-        if x <= player_gold:
-            g = player_gold - x
-            return g
-        else:
-            print("we need more gold to buy tools!! ")
-        f = player_gold - g
-    purchase_item(150, 10)
+            return("there is only 10 tools on the inventory!! ")
+    break       
