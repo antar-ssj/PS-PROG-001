@@ -19,5 +19,7 @@ def purchase_item(player_gold, a):
 while i == tool:
     result = purchase_item(player_gold, a)
     print(result)
-
-    break       
+    i = input("what iteam you want to buy <weapon>: ")
+    player_gold = int(input("enter your how much gold you want to spante: "))
+    a = int(input("enter how many iteams u want to buy: "))
+    result = purchase_item(player_gold, a)
