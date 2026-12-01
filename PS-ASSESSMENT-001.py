@@ -1,26 +1,41 @@
-i = input("what iteam you want to buy <weapon>: ")
-player_gold = int(input("enter your how much gold you want to spante: "))
-a = int(input("enter how many iteams u want to buy: "))
+
 tool = "weapon"
+player_gold = 100
 stock_quantity = 10
-def purchase_item(player_gold, a):
+
+
+def purchase_item(player_gold, quantity, stock_quantity):
     price = 5
-    if a <= stock_quantity:
-        cost = a * price
-        stock_quantity - a 
-        if cost <= player_gold:
-            player_gold -= cost
-    
-        else:
-            return("you need more gold to buy tools!! ")
-    else:
-        return("there is only 10 tools on the inventory!! ")
-    
-    return player_gold,  stock_quantity
-while i == tool:
-    player_gold,  stock_quantity = purchase_item(player_gold, a)
-    print(player_gold,  stock_quantity)
-    i = input("what iteam you want to buy <weapon>: ")
-    player_gold = int(input("enter your how much gold you want to spante: "))
-    a = int(input("enter how many iteams u want to buy: "))
-    player_gold,  stock_quantity = purchase_item(player_gold,  stock_quantity)
+    cost = quantity * price
+
+    if quantity <= 0:
+        return player_gold, stock_quantity, "Invalid quantity"
+
+    if quantity > stock_quantity:
+        return player_gold, stock_quantity, "Not enough stock"
+
+    if cost > player_gold:
+        return player_gold, stock_quantity, "Not enough gold"
+
+    player_gold -= cost
+    stock_quantity -= quantity
+
+    return player_gold, stock_quantity, "Purchase successful"
+
+
+item = input("What item do you want to buy? ")
+
+while item == tool:
+    quantity = int(input("How many tools do you want? "))
+
+    player_gold, stock_quantity, message = purchase_item(
+        player_gold,
+        quantity,
+        stock_quantity
+    )
+
+    print(message)
+    print("Gold:", player_gold)
+    print("Stock:", stock_quantity)
+
+    item = input("What item do you want to buy? ")
